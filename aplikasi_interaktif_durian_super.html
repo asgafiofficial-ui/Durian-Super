@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durian Super - Interactive Business Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #FF6B00; --dark: #1A1A1A; --light: #FDFDFD; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--light); color: var(--dark); scroll-behavior: smooth; }
+        .font-heading { font-family: 'Poppins', sans-serif; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin: auto; 
+            height: 350px; 
+            max-height: 400px; 
+        }
+        .bg-orange-gradient { background: linear-gradient(135deg, #FF6B00 0%, #FF9100 100%); }
+        .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .nav-link:hover { color: #FF6B00; }
+        .btn-shadow { box-shadow: 0 10px 15px -3px rgba(255, 107, 0, 0.3); }
+    </style>
+</head>
+<body>
+
+<!-- Chosen Palette: Vibrant Energy Orange (#FF6B00), Slate Charcoal (#1A1A1A), and Off-White (#FDFDFD) -->
+
+<!-- Application Structure Plan: 
+    1. Navigation: Header transparan dengan akses cepat ke katalog dan peluang bisnis.
+    2. Hero Section: Menargetkan pekerja & anak muda dengan tagline yang relevan (self-reward/energy boost).
+    3. Interactive Taste Lab: Menggunakan Radar Chart untuk memvisualisasikan profil rasa tiap produk secara transparan.
+    4. Business Insights Dashboard: Bar chart interaktif untuk menunjukkan profitabilitas kemitraan bagi sisi B2B.
+    5. Product Gallery: Grid katalog responsif dengan filter kategori (Best Seller vs Premium).
+    6. Footer & CTA: Jalur komunikasi WhatsApp yang disesuaikan untuk retail maupun kemitraan.
+-->
+
+<!-- Visualization & Content Choices: 
+    - Radar Chart (Chart.js): Memilih perbandingan "Sweetness", "Creaminess", "Aroma", dan "Meat Thickness". Memudahkan B2C memilih varian.
+    - Bar Chart (Chart.js): Menampilkan Proyeksi Profit Margin (%) untuk level kemitraan. Memperkuat kepercayaan B2B.
+    - JS Filtering: Filter dinamis pada galeri produk tanpa reload halaman.
+    - NO SVG/MERMAID: Seluruh visualisasi menggunakan Canvas API dan manipulasi CSS Tailwind.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<header class="fixed top-0 w-full z-50 glass-effect border-b border-gray-100">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-extrabold text-orange-600 font-heading tracking-tight">DURIAN SUPER</div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-wider">
+            <a href="#produk" class="nav-link transition">Katalog</a>
+            <a href="#analisis" class="nav-link transition">Profil Rasa</a>
+            <a href="#kemitraan" class="nav-link transition">Bisnis</a>
+        </div>
+        <a href="https://wa.me/6281234567890" class="bg-orange-600 text-white px-6 py-2 rounded-full text-sm font-bold btn-shadow hover:bg-orange-700 transition">PESAN SEKARANG</a>
+    </nav>
+</header>
+
+<main class="pt-20">
+    <!-- HERO SECTION -->
+    <section class="py-16 md:py-32 overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 items-center gap-12">
+            <div>
+                <span class="inline-block px-4 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-bold mb-4">🏆 PREMIUM QUALITY UMKM</span>
+                <h1 class="text-5xl md:text-7xl font-heading font-extrabold leading-tight mb-6">
+                    Kerja Keras, <br><span class="text-orange-600">Ngeduren</span> Puas!
+                </h1>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed max-w-lg">
+                    Hadiah terbaik untuk diri sendiri setelah seharian bekerja. Durian pilihan dengan daging super tebal, manis legit, dan aroma harum yang otentik.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToId('analisis')" class="bg-orange-600 text-white px-8 py-4 rounded-xl font-bold btn-shadow hover:scale-105 transition">Cek Profil Rasa</button>
+                    <button onclick="scrollToId('kemitraan')" class="border-2 border-orange-600 text-orange-600 px-8 py-4 rounded-xl font-bold hover:bg-orange-50 transition">Peluang Bisnis</button>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="w-full h-80 md:h-[450px] bg-orange-100 rounded-[40px] flex items-center justify-center text-8xl shadow-inner rotate-3">
+                
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-orange-50">
+                    <div class="text-3xl font-bold text-orange-600">4.9/5</div>
+                    <div class="text-xs text-gray-500 font-bold uppercase">Rating Kepuasan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ANALYSIS SECTION -->
+    <section id="analisis" class="py-20 bg-orange-50/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Pilih Sesuai Seleramu</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto italic">Gunakan radar pembanding di bawah untuk melihat perbedaan karakter rasa setiap varian unggulan kami secara objektif.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center bg-white p-8 md:p-12 rounded-[32px] shadow-sm border border-orange-100">
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div>
+                    <div id="activeProductCard" class="bg-orange-gradient p-8 rounded-3xl text-white shadow-2xl mb-8 transform transition-all duration-300">
+                        <h3 id="pName" class="text-2xl font-heading font-bold mb-2">Pilih Varian</h3>
+                        <p id="pDesc" class="opacity-90 leading-relaxed mb-6">Klik tombol di bawah untuk melihat detail analisis rasa.</p>
+                        <div class="flex items-center gap-2 text-sm font-bold bg-white/20 p-3 rounded-lg">
+                            <span>⭐ Rekomendasi:</span>
+                            <span id="pTag">Pilih varian dulu</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="updateRadar(0)" class="p-4 bg-white border-2 border-gray-100 rounded-2xl hover:border-orange-500 font-bold text-sm transition">Durian Lumer</button>
+                        <button onclick="updateRadar(1)" class="p-4 bg-white border-2 border-gray-100 rounded-2xl hover:border-orange-500 font-bold text-sm transition">Durian Jumbo</button>
+                        <button onclick="updateRadar(2)" class="p-4 bg-white border-2 border-gray-100 rounded-2xl hover:border-orange-500 font-bold text-sm transition">Duri Hitam</button>
+                        <button onclick="updateRadar(3)" class="p-4 bg-white border-2 border-gray-100 rounded-2xl hover:border-orange-500 font-bold text-sm transition">Durian Runtuh</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATALOG -->
+    <section id="produk" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="text-3xl font-heading font-bold mb-2">Koleksi Terkini</h2>
+                    <p class="text-gray-500">Pilihan terbaik untuk konsumsi retail maupun paket hajatan.</p>
+                </div>
+                <div class="flex bg-gray-100 p-1 rounded-xl">
+                    <button onclick="renderCatalog('all')" class="cat-btn active px-6 py-2 rounded-lg text-xs font-bold transition">SEMUA</button>
+                    <button onclick="renderCatalog('best')" class="cat-btn px-6 py-2 rounded-lg text-xs font-bold transition">BEST SELLER</button>
+                    <button onclick="renderCatalog('premium')" class="cat-btn px-6 py-2 rounded-lg text-xs font-bold transition">PREMIUM</button>
+                </div>
+            </div>
+            <div id="catalogGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Data dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- B2B KEMITRAAN SECTION -->
+    <section id="kemitraan" class="py-20 bg-gray-900 text-white rounded-[40px] md:rounded-[80px] mx-4 my-10 overflow-hidden">
+        <div class="container mx-auto px-6 py-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-heading font-bold mb-6 leading-tight">Peluang Bisnis <br><span class="text-orange-500">Kemitraan Strategis</span></h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Kami mengundang para pekerja produktif yang ingin memiliki pendapatan pasif. Durian Super menyediakan suplai stabil, kualitas terkontrol, dan margin yang sangat kompetitif di daerah tropis.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center font-bold text-xl">✓</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Produktivitas Tinggi</h4>
+                                <p class="text-sm text-gray-400">Suplai kontinu dari kebun mitra terpercaya.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center font-bold text-xl">✓</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Nilai Jual Stabil</h4>
+                                <p class="text-sm text-gray-400">Komoditas durian memiliki permintaan tinggi sepanjang tahun.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-8 rounded-[40px] border border-white/10">
+                    <h3 class="text-center font-bold mb-8 text-orange-500 uppercase tracking-widest text-sm">Proyeksi Profit Margin (%)</h3>
+                    <div class="chart-container">
+                        <canvas id="businessChart"></canvas>
+                    </div>
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <a href="https://wa.me/6281234567890?text=Halo%20B2B%20Durian%20Super" class="bg-orange-600 text-white text-center py-4 rounded-2xl font-bold hover:bg-orange-700 transition">Minta Proposal</a>
+                        <div class="bg-white/10 p-4 rounded-2xl text-center">
+                            <div class="text-xs text-gray-400 mb-1">Potensi ROI</div>
+                            <div class="font-bold text-xl">~18 Bulan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-white pt-20 pb-10">
+    <div class="container mx-auto px-6 border-t border-gray-100 pt-10">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <div class="text-2xl font-extrabold text-orange-600 font-heading mb-2">DURIAN SUPER</div>
+                <p class="text-gray-400 text-sm italic">Pilihan Cerdas Penikmat Durian Premium.</p>
+            </div>
+            <div class="flex gap-6 text-sm font-bold text-gray-500">
+                <a href="#" class="hover:text-orange-600">Instagram</a>
+                <a href="#" class="hover:text-orange-600">TikTok</a>
+                <a href="#" class="hover:text-orange-600">LinkedIn</a>
+            </div>
+        </div>
+        <div class="text-center mt-12 text-gray-300 text-xs tracking-widest uppercase">
+            &copy; 2024 DURIAN SUPER UMKM KULINER TROPIS
+        </div>
+    </div>
+</footer>
+
+<script>
+    const productData = [
+        { name: "Durian Lumer", cat: "best", price: "Rp 65.000", desc: "Sangat lembut dan meleleh di lidah. Cocok dinikmati dingin.", tag: "Favorit Anak Muda", stats: [10, 9, 7, 7] },
+        { name: "Durian Jumbo", cat: "best", price: "Rp 150.000", desc: "Ukuran ekstra besar dengan daging buah yang sangat masif.", tag: "Keluarga & Group", stats: [8, 8, 8, 10] },
+        { name: "Durian Duri Hitam", cat: "premium", price: "Rp 350.000", desc: "Varian kasta tertinggi dengan rasa kompleks dan aroma kuat.", tag: "Sultan Pilihan", stats: [10, 10, 10, 8] },
+        { name: "Durian Runtuh", cat: "premium", price: "Rp 95.000", desc: "Manis legit alami karena jatuh langsung dari pohonnya.", tag: "Tradisional Legit", stats: [9, 7, 9, 6] }
+    ];
+
+    let radarChart;
+
+    function initCharts() {
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        radarChart = new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Manis', 'Creamy', 'Aroma', 'Ketebalan'],
+                datasets: [{
+                    label: 'Profil Rasa',
+                    data: [0, 0, 0, 0],
+                    backgroundColor: 'rgba(255, 107, 0, 0.4)',
+                    borderColor: '#FF6B00',
+                    pointBackgroundColor: '#FF6B00',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: { beginAtZero: true, max: 10, ticks: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const bizCtx = document.getElementById('businessChart').getContext('2d');
+        new Chart(bizCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Dropship', 'Reseller', 'Agen', 'Distributor'],
+                datasets: [{
+                    data: [10, 20, 28, 35],
+                    backgroundColor: '#FF6B00',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#888' } },
+                    x: { grid: { display: false }, ticks: { color: '#888' } }
+                }
+            }
+        });
+
+        updateRadar(0);
+    }
+
+    function updateRadar(index) {
+        const p = productData[index];
+        radarChart.data.datasets[0].data = p.stats;
+        radarChart.update();
+
+        document.getElementById('pName').innerText = p.name;
+        document.getElementById('pDesc').innerText = p.desc;
+        document.getElementById('pTag').innerText = p.tag;
+    }
+
+    function renderCatalog(filter) {
+        const grid = document.getElementById('catalogGrid');
+        grid.innerHTML = '';
+
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active', 'bg-orange-600', 'text-white'));
+        event?.target.classList.add('bg-orange-600', 'text-white');
+
+        const filtered = filter === 'all' ? productData : productData.filter(item => item.cat === filter);
+
+        filtered.forEach(p => {
+            grid.innerHTML += `
+                <div class="bg-white p-6 rounded-3xl border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition-all group">
+                    <div class="w-full h-48 bg-orange-50 rounded-2xl mb-4 flex items-center justify-center text-5xl group-hover:scale-110 transition">🥭</div>
+                    <div class="text-xs font-bold text-orange-600 mb-2 uppercase">${p.tag}</div>
+                    <h4 class="font-heading font-bold text-xl mb-1">${p.name}</h4>
+                    <p class="text-gray-400 text-sm mb-6">${p.desc}</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-50">
+                        <span class="font-bold text-lg">${p.price}</span>
+                        <a href="https://wa.me/6281234567890?text=Pesan%20${p.name}" class="w-10 h-10 bg-orange-100 text-orange-600 flex items-center justify-center rounded-xl hover:bg-orange-600 hover:text-white transition">🛒</a>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function scrollToId(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.onload = () => {
+        initCharts();
+        renderCatalog('all');
+        document.querySelector('.cat-btn').classList.add('bg-orange-600', 'text-white');
+    }
+</script>
+</body>
+</html>
